@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import SubscribeButton from '../components/SubscribeButton.astro';
+import RevisitIfLogo from '../components/RevisitIfLogo.astro';
+import { site } from '../config/site';
+const nl = site.newsletter;
+const editions = (await getCollection('editions')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const latest = editions[0];
+const stanceLabel = { 'my-call': 'My call', 'still-open': 'Still open' } as const;
+---
+
+<BaseLayout title="Revisit If · Wilfried Mbouenda" description="Revisit If, a decision log for Android engineers. One real engineering decision a month, and the condition that will make me revisit it.">
+  <header class="wrap nl-hero">
+    <div class="hero-left">
+      <span class="label">{nl.tagline}</span>
+      <RevisitIfLogo as="h1" />
+      <p class="lede">One real engineering decision a month, and the condition that will make me revisit it.</p>
+    </div>
+    <aside class="next" aria-labelledby="next-h">
+      {latest ? (
+        <>
+          <span class="label" id="next-h">Latest edition</span>
+          <p class="ref-big">{latest.data.ref}</p>
+          <p class="when">{fmt(latest.data.date)}</p>
+          <p class="what"><a href={latest.data.url} rel="noopener" target="_blank">{latest.data.title}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <SubscribeButton label="Subscribe on Substack" />
+          <p class="small">About one edition a month.</p>
+        </>
+      ) : (
+        <>
+          <span class="label" id="next-h">First edition</span>
+          <p class="ref-big">REF-001</p>
+          <p class="when"><span>Tuesday,</span> <span class="nw">January 5, 2027</span></p>
+          <p class="count" id="nl-count" data-date="2027-01-05" hidden></p>
+          <p class="what">Subscribe now and you are a founding reader. The first six editions are shaped by you.</p>
+          <SubscribeButton label="Subscribe on Substack" />
+          <p class="small">Free. Unsubscribe any time.</p>
+        </>
+      )}
+    </aside>
+  </header>
+
+  <section class="wrap grid" aria-label="About the newsletter">
+    <div class="main">
+      <h2>What this is</h2>
+      <p>Each edition takes one real engineering decision and walks through it: the context, the constraints, the options, and what I'd do differently. It's labeled <em>My call</em>, where I defend a position, or <em>Still open</em>, where I lay out the options and ask where you'd land. I won't fake a conclusion.</p>
+
+      <h2>What you get each time</h2>
+      <p>A Decision Card you can keep, a REF number so you can say "see REF-014", one question for you, and a closing line that starts "Revisit if:".</p>
+
+      <h2>Who it's for</h2>
+      <p>Android engineers who are starting to own pieces of a system and want to see how decisions get made when there's no clear answer. Android first, with Kotlin Multiplatform when it matters.</p>
+
+      <h2>What it isn't</h2>
+      <p>No news, tutorials or link roundups; Android Weekly and Kotlin Weekly are good places for that. The stories are real. I change the details so nobody can be identified.</p>
+
+      <h2>Who writes it</h2>
+      <div class="author">
+        <Image src={site.avatar.image} alt={site.avatar.alt} width={160} height={160} class="face" style={`object-position:${site.avatar.position}`} />
+        <p>I'm Wilfried Mbouenda, a Senior Android Engineer with 15 years of Android across automotive, telecom and IoT. I keep stepping up into roles with more responsibility, because I like owning the outcome. It pushes me out of my comfort zone, and that's where I grow. Revisit If is where I write down the decisions along the way, including the ones I got wrong.</p>
+      </div>
+
+      <h2>Founding readers</h2>
+      <p>If you subscribe before REF-006 is published, you're a founding reader. The first six editions will be shaped by you, and here is what I promise.</p>
+      <h3>I promise</h3>
+      <ul>
+        <li>One edition about every month, starting Tuesday, January 5, 2027. If I'm going to miss one, I'll tell you before the day, not after.</li>
+        <li>Every edition is a real decision, labeled <em>My call</em> or <em>Still open</em>. No invented stories.</li>
+        <li>I read every reply. If you change my mind, I say so in the next edition, and I'll name you if you're comfortable with that.</li>
+        <li>After REF-006 I review what worked. If I change the format, I'll tell you what changed and why.</li>
+      </ul>
+      <h3>I'd ask</h3>
+      <ul>
+        <li>Reply to at least one edition with where you disagree, or what you would have chosen.</li>
+        <li>Tell me the most memorable engineering decision you've had to make. If I'd like to use it in an edition, I'll ask your permission first, and you choose whether I tell it as you told it or anonymize parts of it.</li>
+      </ul>
+      <h3>What I'm not promising</h3>
+      <p>Career outcomes, a fixed length, or a publishing day other than the one above.</p>
+
+      <div class="act">
+        <h2 id="signup">Join</h2>
+        <p>Subscribe below. A new edition arrives about once a month. Reply to any of them; I read every reply, and if you change my mind I'll say so.</p>
+        <SubscribeButton label="Subscribe on Substack" />
+        <p class="note">Signup happens on Substack, which stores your email and sends the editions. Unsubscribe any time from any message.</p>
+      </div>
+
+      <div class="editions" aria-labelledby="editions-h">
+        <h2 id="editions-h">Editions</h2>
+        {editions.length === 0 ? (
+          <p class="empty">No editions yet. REF-001 arrives on Tuesday, January 5, 2027.</p>
+        ) : (
+          <ol class="ref-list">
+            {editions.map((e) => (
+              <li>
+                <span class="ref">{e.data.ref}</span>
+                <span class="stance">{stanceLabel[e.data.stance]}</span>
+                <div class="body">
+                  <a href={e.data.url} rel="noopener" target="_blank">{e.data.title}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                  {e.data.summary && <p>{e.data.summary}</p>}
+                </div>
+                <time class="meta" datetime={e.data.date.toISOString().slice(0, 10)}>{fmt(e.data.date)}</time>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('nl-count');
+      if (!el) return;
+      var target = new Date(el.dataset.date + 'T00:00:00');
+      var days = Math.ceil((target - new Date()) / 86400000);
+      if (days > 0) { el.textContent = days === 1 ? '1 day to go' : days + ' days to go'; el.hidden = false; }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .main { grid-column: 1 / -1; display: grid; gap: var(--space-4); margin-bottom: var(--space-section); max-width: var(--measure-text, 70ch); }
+  .main p, .main li { color: var(--color-ink-2); max-width: var(--measure-text); }
+  .nl-hero { display: grid; gap: var(--space-6); padding-top: var(--space-8); padding-bottom: var(--space-7); align-items: end; }
+  .hero-left { display: grid; gap: var(--space-1); align-content: start; }
+  .lede { font-size: var(--fs-lead); line-height: 1.3; color: var(--color-ink-2); max-width: var(--measure-lead); margin-top: var(--space-2); }
+  .next { background: var(--color-surface); border-top: 4px solid var(--color-ink); padding: var(--space-5); display: grid; gap: var(--space-2); justify-items: start; align-self: stretch; align-content: start; }
+  .ref-big { font-family: var(--font-mono); font-weight: 500; font-size: 1rem; color: var(--color-accent); letter-spacing: .04em; margin-top: var(--space-2); }
+  .when { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.05; letter-spacing: -.03em; }
+  .nw { white-space: nowrap; }
+  .count { font-size: var(--fs-meta); font-weight: 600; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-accent); }
+  .what { color: var(--color-ink-2); max-width: 34ch; margin: var(--space-2) 0 var(--space-3); }
+  .what a { font-weight: 600; }
+  .small { font-size: var(--fs-small); color: var(--color-muted); }
+  .author { display: grid; gap: var(--space-4); align-items: start; }
+  .author p { margin: 0; }
+  .face { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: var(--rule); }
+  @media (min-width: 640px) { .author { grid-template-columns: auto 1fr; column-gap: var(--space-5); } }
+  @media (min-width: 900px) { .nl-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); } }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: var(--lh-h3); border-top: var(--rule-strong); padding-top: var(--space-4); margin-top: var(--space-4); }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-top: var(--space-2); }
+  ul { padding-left: 1.2em; list-style: disc; display: grid; gap: var(--space-2); }
+  ul li::marker { color: var(--color-accent); }
+  .act { display: grid; gap: var(--space-3); justify-items: start; }
+  .act h2 { width: 100%; }
+  .note { font-size: var(--fs-small); color: var(--color-muted); max-width: 48ch; }
+  .editions { display: grid; gap: var(--space-4); }
+  .empty { color: var(--color-muted); }
+  .ref-list { list-style: none; padding: 0; display: grid; gap: 0; }
+  .ref-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); padding: var(--space-4) 0; border-top: var(--rule); }
+  .ref { font-family: var(--font-mono); font-weight: 500; color: var(--color-accent); }
+  .stance { font-size: var(--fs-meta); font-weight: 600; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-muted); justify-self: start; }
+  .ref-list .body { grid-column: 1 / -1; display: grid; gap: var(--space-1); }
+  .ref-list .body a { font-weight: 600; }
+  .ref-list time { grid-column: 1 / -1; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 1100px) { .main { grid-column: 4 / -1; } }
+</style>

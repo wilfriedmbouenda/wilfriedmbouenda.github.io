@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogList from '../../../components/BlogList.astro';
+import { getPosts, getCategories, PAGE_SIZE } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  const pageCount = Math.ceil(all.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) => {
+    const page = i + 2;
+    return { params: { page: String(page) }, props: { page, pageCount, posts: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), categories: getCategories(all), total: all.length } };
+  });
+}
+const { page, pageCount, posts, categories, total } = Astro.props;
+---
+
+<BaseLayout title={`Writing, page ${page} · Wilfried Mbouenda`} description="Articles on Android, Kotlin, Jetpack Compose and the decisions behind complex apps.">
+  <BlogList posts={posts} categories={categories} total={total} page={page} pageCount={pageCount} />
+</BaseLayout>

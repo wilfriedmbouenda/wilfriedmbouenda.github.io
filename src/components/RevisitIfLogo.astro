@@ -1,0 +1,45 @@
+---
+// The Revisit If wordmark. R, e and f are Forest and heavier. On a loop, "visit I" collapses and the
+// wordmark becomes the "Ref" tile (Paper with a Forest stroke), then expands back.
+// With reduced motion it stays a still wordmark.
+interface Props { as?: 'h1' | 'span'; animate?: boolean; size?: 'lg' | 'md' | 'sm'; tone?: 'dark' | 'light' }
+const { as: Tag = 'span', animate = true, size = 'lg', tone = 'dark' } = Astro.props;
+---
+
+<Tag class:list={['rif', size, tone, { animate }]}>
+  <span class="sr">Revisit If</span>
+  <span class="logo" aria-hidden="true"><span class="k">R</span><span class="k">e</span><span class="mid">visit I</span><span class="k">f</span></span>
+</Tag>
+
+<style>
+  .rif { display: block; font-family: var(--font-display); font-size: clamp(3.2rem, 11vw, 6.5rem); line-height: 1; letter-spacing: -.045em; max-width: none; margin: .1em 0 .06em; padding: .06em 0; }
+  .rif.md { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+  .rif.sm { font-size: 2rem; }
+  .light .logo { color: #E3EEE8; }
+  .light .k { color: #fff; }
+  .light .animate .logo, .rif.light.animate .logo { animation-name: rif-box-light; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .logo { display: inline-flex; align-items: baseline; font-weight: 400; color: var(--color-ink); padding: .12em .2em .16em; margin-left: -.2em; box-shadow: inset 0 0 0 .055em transparent; white-space: nowrap; }
+  .k { font-weight: 650; color: var(--color-accent); }
+  .mid { display: inline-block; overflow: hidden; vertical-align: bottom; max-width: 4.1em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .animate .logo { animation: rif-box 8s ease-in-out infinite; }
+    .animate .mid { animation: rif-mid 8s ease-in-out infinite; }
+  }
+  /* 0-38% wordmark, 38-50% collapse, 50-88% tile, 88-100% expand */
+  @keyframes rif-mid {
+    0%, 38% { max-width: 4.1em; opacity: 1; }
+    50%, 88% { max-width: 0; opacity: 0; }
+    100% { max-width: 4.1em; opacity: 1; }
+  }
+  @keyframes rif-box-light {
+    0%, 38% { box-shadow: inset 0 0 0 .055em transparent; }
+    50%, 88% { box-shadow: inset 0 0 0 .055em #fff; }
+    100% { box-shadow: inset 0 0 0 .055em transparent; }
+  }
+  @keyframes rif-box {
+    0%, 38% { box-shadow: inset 0 0 0 .055em transparent; }
+    50%, 88% { box-shadow: inset 0 0 0 .055em var(--color-accent); }
+    100% { box-shadow: inset 0 0 0 .055em transparent; }
+  }
+</style>

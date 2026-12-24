@@ -1,0 +1,730 @@
+[
+  {
+    "slug": "10-shortcuts-to-boost-your-android-development",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*mFITRnJVMsonyOhVwZiQ5A.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "an-introduction-to-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*zDD1y4figio4Q39e.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "an-introduction-to-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*hsqjWnw84cEtMY7j9PjK1A.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "an-introduction-to-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*baRdqsHgk-YVTcZf.jpg",
+    "ok": true,
+    "note": "03.jpg"
+  },
+  {
+    "slug": "an-introduction-to-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*vQ0OWKYflX8c_s-mHLwEeg.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "android-m-v-p-survival-guide",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*P0lplRd6g5CCkBpYHGIKCA.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "android-m-v-p-survival-guide",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*hOtSEDBjjnRiWE_Smh5ABg.gif",
+    "ok": true,
+    "note": "02.gif"
+  },
+  {
+    "slug": "android-m-v-p-survival-guide",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*Y23URa5buZ0AW6UODvTiUw.gif",
+    "ok": true,
+    "note": "03.gif"
+  },
+  {
+    "slug": "android-m-v-p-survival-guide",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*a0jw1S3sppTeqLbYMrpKfQ.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*iOs_GtNnjXzGXHQd.",
+    "ok": true,
+    "note": "01.jpg"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*uLsH_A2G4fjDYe-KTT-POw.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*m8IlOudCo2fHgADkxIrs0Q.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/9ebcc06fb2202cfae6bdbb357e9b1628.js",
+    "ok": true,
+    "note": "ContactsViewModel.java"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/3961bea13325fe5310f08d796c29d766.js",
+    "ok": true,
+    "note": "ContactListFragment.java"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/b1b9f0d2da7ea5399f10e965124f346f.js",
+    "ok": true,
+    "note": "Localservice.java"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/9583dbe468848f972c2009ed1eea3427.js",
+    "ok": true,
+    "note": "Contact.java"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/16403de577ebc96bb73eb338cc4e252e.js",
+    "ok": true,
+    "note": "ContactDAO.java"
+  },
+  {
+    "slug": "applying-android-architecture-component-to-your-next-android-project",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/fef0d4ca84be233c517e257c47cb2543.js",
+    "ok": true,
+    "note": "ContactDatabase.java"
+  },
+  {
+    "slug": "detekt-explained-enhance-kotlin-projects-with-static-analysis-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/1200/1*3l4LtsSV3BTLi1TG_V2SHw.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*3r-cp-zScgyddvyDdCsckg.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*S8BBf6-UskDbo0qYfjOAhA.jpeg",
+    "ok": true,
+    "note": "02.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*JycYvprs2SsxTPXzUv5hxQ.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*VtrRxs7AutMFCamDTVHdZg.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*ui5tfhPV8505rfBlmpN02w.jpeg",
+    "ok": true,
+    "note": "05.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*-ltpYyU63XPuKqsA74oupw.jpeg",
+    "ok": true,
+    "note": "06.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*MyWLFIn5u5HYSqdU46vcvg.jpeg",
+    "ok": true,
+    "note": "07.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*-H5mKwCNYrJDXlhoTrDRKw.jpeg",
+    "ok": true,
+    "note": "08.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*SK_URRaPt5dbBJUseMWG3g.png",
+    "ok": true,
+    "note": "09.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*5-temVj8aAvOIKETUmy_gg.png",
+    "ok": true,
+    "note": "10.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*HTmnBggdPDla-rLrO-A8Pw.jpeg",
+    "ok": true,
+    "note": "11.jpg"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*3LbPI5mwVRU0JPFwbsfWwQ.png",
+    "ok": true,
+    "note": "12.png"
+  },
+  {
+    "slug": "documenting-my-android-adventure",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*IY3DWSyQ3PjmlcjGe0nI9A.png",
+    "ok": true,
+    "note": "13.png"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*SyNaXn3dskEt2GCDdOrw3A.jpeg",
+    "ok": true,
+    "note": "01.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*Z9mKBb2WFMXftkQOa4dDCA.jpeg",
+    "ok": true,
+    "note": "02.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*tR72VV3peJ2ll4g2yY31ag.jpeg",
+    "ok": true,
+    "note": "03.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*TUQtKW_zEe1DjPLlYnnNEQ.jpeg",
+    "ok": true,
+    "note": "04.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*-jDInbkog8E_rgJWxfU7lg.jpeg",
+    "ok": true,
+    "note": "05.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*PcFeny9iDDr4T2rtEPIp0Q.jpeg",
+    "ok": true,
+    "note": "06.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*P7XncIV6ea-4iibhdcOzwQ.jpeg",
+    "ok": true,
+    "note": "07.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*o1LWvFfvh51PV8NNWT-8-w.jpeg",
+    "ok": true,
+    "note": "08.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*LZb53EOnKmIfOBTNrArRHg.jpeg",
+    "ok": true,
+    "note": "09.jpg"
+  },
+  {
+    "slug": "droidcon-tunisia-youth-innovation-passion",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*o5iX9weN-Jgpvr9UXybhdg.jpeg",
+    "ok": true,
+    "note": "10.jpg"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*Shg9Zp6Tz9Z0Rqf3D7qA0Q.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*KReTAWzn8NFBQJsSHgeDCg.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*7z4Vb9WtKf-Uo103.",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*CXsmwy_zE0257_LW_9afFw.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*55qleZFXcYNqgphh6bg9mA.png",
+    "ok": true,
+    "note": "05.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*gAfZjqGR9U5qxifiwNDu5w.png",
+    "ok": true,
+    "note": "06.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*068EK-fnjFalKV28wKRw9w.png",
+    "ok": true,
+    "note": "07.png"
+  },
+  {
+    "slug": "explain-like-i-m-5-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*OdOrvTQtMIMquUbW.",
+    "ok": true,
+    "note": "08.jpg"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*jbee3wLCuY31QaXqlanv9A.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*jbee3wLCuY31QaXqlanv9A.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*Z2i2KpJeIEddgQsVaZ-8_Q.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/924ca4b73c6ae22b97059e0baff1da35.js",
+    "ok": true,
+    "note": "custom_titleview.xml"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/0f9ebf72a63d01df3dd685ebef19752c.js",
+    "ok": true,
+    "note": "CustomTitleView.java"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/1ef0a903dabb6701eb7b28c33a56ddf6.js",
+    "ok": true,
+    "note": "titleview.xml"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/4ceab970dcd99b0d80ba5ec8ad34f24b.js",
+    "ok": true,
+    "note": "styles.xml"
+  },
+  {
+    "slug": "how-to-customize-the-title-view-in-the-verticalgridfragment-android-tv",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/025742784e4cbc6649105dd22bd2d2fc.js",
+    "ok": true,
+    "note": "manifest.xml"
+  },
+  {
+    "slug": "how-to-refresh-the-android-tv-browsefragment",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*OTWbNzyHGz9k2qie29ecOA.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "how-to-refresh-the-android-tv-browsefragment",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*L7bcWUFf3vq9ExdFrQtN7w.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "how-to-refresh-the-android-tv-browsefragment",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*3T_6uQzDOGZvGS_Yb2pPjw.gif",
+    "ok": true,
+    "note": "03.gif"
+  },
+  {
+    "slug": "how-to-refresh-the-android-tv-browsefragment",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/708c6ffed0ccb13680f7a311a8941f09.js",
+    "ok": true,
+    "note": "CustumArrayObjectAdapter.java"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*UMXuW0gsN0BEMKiB.",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*A2ReYSM-CDO1QC3d.jpg",
+    "ok": true,
+    "note": "02.jpg"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/400/0*2iQ8fjZXWastWYOr.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/400/0*3uOUoghOp0R2krDM.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/400/0*sYJfGRlTx9JqvnkM.png",
+    "ok": true,
+    "note": "05.png"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*0N1K8YNwdBLGteZh.jpg",
+    "ok": true,
+    "note": "06.jpg"
+  },
+  {
+    "slug": "how-to-sketch-an-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*MlsP_xwDgA3p_8BDu0mgRw.png",
+    "ok": true,
+    "note": "07.png"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*KcPEWa06RBI8PX8_.",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*mfwqgbZEk3eJAS-v.",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*HtlIQntJS3V9UtnD.",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*KpvAol_eKUpupMK_.",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/8ee123280a010ebed4740d6f9d679f7f.js",
+    "ok": true,
+    "note": "login_view.dart"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/07843c9e81d9ff1819c9db96292d6a0d.js",
+    "ok": true,
+    "note": "login_presenter.dart"
+  },
+  {
+    "slug": "instagram-authentication-with-flutter",
+    "kind": "gist",
+    "what": "https://gist.github.com/WillyShakes/df589e92f3a5d4e5304b32e6b83977f7.js",
+    "ok": true,
+    "note": "instagram.dart"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*koV2Q7u8pm5bfCPoGNbJrw.jpeg",
+    "ok": true,
+    "note": "01.jpg"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*36mHx4ECOSIKlZEp8gYAeg.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*NiGFJ9NFdgNb65Yt3EZQdQ.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/400/1*brZNFx3cSePbIKNbXVAzWg.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*C0HfsHOP2uAEE5Og7n0EMg.png",
+    "ok": true,
+    "note": "05.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/400/1*XXcOhfZo4Nb04FwZHO6J_w.png",
+    "ok": true,
+    "note": "06.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/1200/1*J4dA-pZm6-wLdjmCbzxNQQ.png",
+    "ok": true,
+    "note": "07.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/1200/1*J6HWKLSDJfkMiPF7O6Gv3g.png",
+    "ok": true,
+    "note": "08.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/1200/1*xjv3jBthwzxfrQ-f2ysv6g.png",
+    "ok": true,
+    "note": "09.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*JUJPbw6lCKDIMRt6RolrTA.png",
+    "ok": true,
+    "note": "10.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*koV2Q7u8pm5bfCPoGNbJrw.jpeg",
+    "ok": true,
+    "note": "11.jpg"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*ypLza6tPlU9AyGu0GCXrYg.png",
+    "ok": true,
+    "note": "12.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-1",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*gQkrhPSX1lvSXVs5Rd2-JQ.png",
+    "ok": true,
+    "note": "13.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/2560/1*wgvsdLqDBdkGYPSoLLinoQ.png",
+    "ok": true,
+    "note": "01.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*jW7vBWcsPP8HjeNljXYVCw.png",
+    "ok": true,
+    "note": "02.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*PItTG1O3QEwejb0Fsrdajw.png",
+    "ok": true,
+    "note": "03.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*5fKD0THGnYgW2Nb3gVxVeQ.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*6i_I_rVbw7b-It1L7D9jQg.png",
+    "ok": true,
+    "note": "05.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*M4Uu3zJjXOUsnUangaCSUA.png",
+    "ok": true,
+    "note": "06.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/600/1*5QhPPeTHUWYRxWxqJXjFMw.png",
+    "ok": true,
+    "note": "07.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*n3ByYqMS04LQM01nxTGyXA.png",
+    "ok": true,
+    "note": "08.png"
+  },
+  {
+    "slug": "personal-branding-101-for-developers-part-2",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*hPKSI3pvky6w1KF3eBqTsQ.png",
+    "ok": true,
+    "note": "09.png"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*JGB8cFjyW-Y94VYp.",
+    "ok": true,
+    "note": "01.jpg"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/0*-kKX9lpd7eIqpKAF.jpg",
+    "ok": true,
+    "note": "02.jpg"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*fF9RPb8MVTcmjxpSlk7Ukw.jpeg",
+    "ok": true,
+    "note": "03.jpg"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*iUck8GNvya_dw-6zC1Tftg.png",
+    "ok": true,
+    "note": "04.png"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*DBj9rWO_Lx5sP2nDMRugww.png",
+    "ok": true,
+    "note": "05.png"
+  },
+  {
+    "slug": "which-library-and-backend-do-you-need-for-your-next-android-app",
+    "kind": "image",
+    "what": "https://cdn-images-1.medium.com/max/800/1*BzPXeZ8Y61bg6DXi2V2bqA.png",
+    "ok": true,
+    "note": "06.png"
+  }
+]

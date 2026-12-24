@@ -1,0 +1,9 @@
+---
+import { site } from '../config/site';
+interface Props { label?: string }
+const { label = 'Subscribe on Substack' } = Astro.props;
+---
+
+{site.newsletter.active && (
+  <a class="btn btn-primary" href={site.newsletter.subscribeUrl} rel="noopener" target="_blank">{label}<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+)}

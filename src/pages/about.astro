@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import SubscribeButton from '../components/SubscribeButton.astro';
+import RevisitIfLogo from '../components/RevisitIfLogo.astro';
+import Specialties from '../components/Specialties.astro';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+import { personLd } from '../lib/seo';
+---
+
+<BaseLayout jsonLd={[{ ...personLd(Astro.site), mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }]} title="About · Wilfried Mbouenda" description="Senior Android Engineer. Feature Lead, speaker and mentor with 15 years of Android experience.">
+  <PageHeader label="About" title="I build complex Android apps and write about the decisions behind them." />
+
+  <div class="wrap grid body">
+    <figure class="portrait">
+      <Image src={site.aboutPhoto.image} alt={site.aboutPhoto.alt} width={400} height={400} loading="eager" style={`object-position:${site.aboutPhoto.position}`} />
+    </figure>
+
+    <div class="prose story">
+      <p>I'm Wilfried, a Senior Android Engineer. For 15 years I've built Android apps, from cars and telecom to connected devices. Today I lead features on a team shipping a powersports app.</p>
+      <p>I work in Kotlin, Jetpack Compose and Kotlin Multiplatform. I care most about the decisions behind the code: architecture, trade-offs and what a team can keep maintaining.</p>
+      <p>Outside work I speak at conferences, and I have taught and mentored developers through GDG Torino and OpenClassrooms.</p>
+
+      <h2>How I work</h2>
+      <p>I work as a team player, with alignment first. I want to understand why we are building something before I build it, and I say early when something is missing or miscalculated. When I disagree, I bring arguments and trade-offs, not blame. I give feedback that is direct but constructive, and I am still learning to do that better. I write clean, tested code, and I will compromise on scope under pressure but not on a patch nobody can explain. I keep going when things are hard, and I like helping less experienced people think through their tasks. We win as a team.</p>
+    </div>
+  </div>
+
+  <Specialties />
+
+  <section class="wrap" aria-label="Next steps"><div class="next">
+    <div class="col">
+      <span class="label">Read</span>
+      <a class="link-arrow" href={url('/blog/')}>Articles</a>
+    </div>
+    <div class="col">
+      <span class="label">Hear</span>
+      <a class="link-arrow" href={url('/speaking/')}>Talks and community</a>
+    </div>
+    <div class="col">
+      <span class="label">Follow</span>
+      <SocialLinks variant="inline" stacked />
+    </div>
+    <div class="col">
+      <span class="label">Newsletter</span>
+      <RevisitIfLogo size="sm" animate={false} />
+      <p class="nl-line">One real engineering decision a month, by email.</p>
+      <SubscribeButton label="Subscribe on Substack" />
+      <a class="link-arrow" href={url('/newsletter/')}>About Revisit If</a>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<style>
+  .body { row-gap: var(--space-6); }
+  .portrait { grid-column: 1 / -1; margin: 0; max-width: 20rem; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: multiply; }
+  .story { grid-column: 1 / -1; }
+  @media (min-width: 1100px) {
+    .portrait { grid-column: 1 / 4; }
+    .story { grid-column: 4 / -1; }
+  }
+  .story > p { font-size: 1.1875rem; line-height: 1.5; color: var(--color-ink-2); }
+  .next { margin-top: var(--space-8); margin-bottom: var(--space-section); border-top: var(--rule-strong); padding-top: var(--space-5); display: grid; gap: var(--space-6); }
+  .nl-line { font-size: var(--fs-small); color: var(--color-ink-2); max-width: 24ch; }
+  .col { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
+  @media (min-width: 768px) { .next { grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); } }
+</style>

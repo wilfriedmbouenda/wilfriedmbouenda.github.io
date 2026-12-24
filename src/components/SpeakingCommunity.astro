@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+import { url } from '../lib/url';
+
+interface Props { events: string[] }
+const { events } = Astro.props;
+const list =
+  events.length > 1 ? `${events.slice(0, -1).join(', ')} and ${events[events.length - 1]}` : (events[0] ?? '');
+---
+
+<section class="wrap sec-wrap" aria-label="Speaking and community">
+  <div class="two">
+    <div class="col">
+      <span class="label">Speaking</span>
+      <h2>Conference talks</h2>
+      {list ? <p>Talks and workshops at {list}.</p> : <p>Talks are listed on the speaking page.</p>}
+      <a class="link-arrow" href={url('/speaking/')}>All talks</a>
+    </div>
+    <div class="col">
+      <span class="label">Community</span>
+      <h2>Teaching and mentoring</h2>
+      <ul>
+        {site.community.map((c) => (
+          <li>
+            <span class="meta">{c.role}</span>
+            <strong>{c.name}</strong>
+            {c.detail && <span class="detail">{c.detail}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two { display: grid; gap: var(--space-7); }
+  .col { border-top: var(--rule-strong); padding-top: var(--space-5); }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); margin-block: var(--space-2) var(--space-4); }
+  .col p { color: var(--color-ink-2); max-width: var(--measure-text); margin-bottom: var(--space-4); font-size: var(--fs-lead); line-height: 1.3; }
+  ul { display: grid; }
+  li { display: grid; gap: 2px; padding-block: var(--space-3); border-top: var(--rule); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li strong { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -.01em; }
+  .detail { color: var(--color-muted); font-size: var(--fs-small); }
+  @media (min-width: 768px) { .two { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); } }
+</style>

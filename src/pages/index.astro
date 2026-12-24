@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Expertise from '../components/Expertise.astro';
+import ExperiencePreview from '../components/ExperiencePreview.astro';
+import FeaturedWriting from '../components/FeaturedWriting.astro';
+import SpeakingCommunity from '../components/SpeakingCommunity.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import Contact from '../components/Contact.astro';
+import { getPosts } from '../lib/posts';
+import { absolute, personLd } from '../lib/seo';
+import { site } from '../config/site';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const others = posts.filter((p) => p !== featured).slice(0, 2);
+const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const events = (await getCollection('speaking')).map((e) => e.data.event);
+---
+
+<BaseLayout jsonLd={[personLd(Astro.site), { '@type': 'WebSite', '@id': absolute('/#website', Astro.site), url: absolute('/', Astro.site), name: site.name, publisher: { '@id': absolute('/#person', Astro.site) } }]}>
+  <Hero />
+  <About />
+  <NewsletterCta />
+  <Expertise />
+  <ExperiencePreview roles={roles} />
+  <FeaturedWriting featured={featured} others={others} />
+  <SpeakingCommunity events={events} />
+  <Contact />
+</BaseLayout>

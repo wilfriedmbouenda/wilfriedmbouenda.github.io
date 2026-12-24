@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogList from '../../components/BlogList.astro';
+import { getPosts, getCategories, PAGE_SIZE } from '../../lib/posts';
+
+const all = await getPosts();
+const pageCount = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+---
+
+<BaseLayout title="Writing · Wilfried Mbouenda" description="Articles on Android, Kotlin, Jetpack Compose and the decisions behind complex apps.">
+  <BlogList posts={all.slice(0, PAGE_SIZE)} categories={getCategories(all)} total={all.length} page={1} pageCount={pageCount} />
+</BaseLayout>

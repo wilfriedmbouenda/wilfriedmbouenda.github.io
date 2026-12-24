@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { slug: string; cover?: ImageMetadata; alt?: string; ratio?: string; sizes?: string; eager?: boolean }
+const { slug, cover, alt = '', ratio = '3 / 2', sizes = '(min-width: 1100px) 520px, 100vw', eager = false } = Astro.props;
+
+// Deterministic shapes from the slug, so every article without a cover still gets a distinct, calm image.
+let h = 0;
+for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+const r = (n: number) => { h = (h * 1103515245 + 12345) >>> 0; return h % n; };
+const palette = ['#1F5C43', '#111111', '#E3EEE8', '#EFEFE9', '#8FB5A2'];
+const shapes = Array.from({ length: 4 }, (_, i) => ({
+  kind: r(3), x: r(300), y: r(200), s: 60 + r(140), c: palette[(i + r(5)) % 5],
+}));
+const bg = palette[2 + (h % 2)];
+---
+
+<div class="cover" style={`aspect-ratio:${ratio}`}>
+  {cover ? (
+    <Image src={cover} alt={alt} widths={[400, 800, 1200]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+  ) : (
+    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="300" height="200" fill={bg} />
+      {shapes.map((s) =>
+        s.kind === 0 ? <circle cx={s.x} cy={s.y} r={s.s / 2} fill={s.c} /> :
+        s.kind === 1 ? <rect x={s.x - s.s / 2} y={s.y - s.s / 2} width={s.s} height={s.s} fill={s.c} /> :
+        <polygon points={`${s.x},${s.y - s.s / 2} ${s.x + s.s / 2},${s.y + s.s / 2} ${s.x - s.s / 2},${s.y + s.s / 2}`} fill={s.c} />
+      )}
+    </svg>
+  )}
+</div>
+
+<style>
+  .cover { width: 100%; overflow: hidden; background: var(--color-surface); }
+  .cover :global(img), .cover svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

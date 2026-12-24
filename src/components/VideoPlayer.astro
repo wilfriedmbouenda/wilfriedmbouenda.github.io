@@ -1,0 +1,57 @@
+---
+import { youtubeId } from '../lib/video';
+
+interface Props { video?: string; title: string }
+const { video, title } = Astro.props;
+const id = youtubeId(video);
+---
+
+<div class="player">
+  {id ? (
+    <a class="facade" href={video} data-yt={id} data-title={title} target="_blank" rel="noopener" aria-label={`Play video: ${title}`}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="note">Plays on YouTube. The player loads when you press play.</span>
+    </a>
+  ) : video ? (
+    <a class="external" href={video} target="_blank" rel="noopener">Watch the video<span aria-hidden="true">→</span></a>
+  ) : (
+    <div class="empty" role="img" aria-label="Video to be supplied">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <p class="is-placeholder">[Talk recording to be supplied. Paste a YouTube link in the talk file.]</p>
+    </div>
+  )}
+</div>
+
+<script>
+  // Load the YouTube player only when asked. Without JavaScript the link opens the video on YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('a.facade').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = a.dataset.title ?? 'Video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .player { position: relative; aspect-ratio: 16 / 9; background: var(--color-ink); width: 100%; }
+  .player :global(iframe), .facade, .empty, .external { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .facade { display: block; background: var(--color-ink); color: #fff; overflow: hidden; }
+  .facade img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity var(--dur-2) var(--ease); }
+  .facade:hover img { opacity: 1; }
+  .play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; background: var(--color-accent); display: grid; place-items: center; transition: transform var(--dur-2) var(--ease); }
+  .facade:hover .play { transform: scale(1.06); background: var(--color-accent-hover); }
+  .play svg, .empty svg { width: 34px; height: 34px; fill: #fff; }
+  .note { position: absolute; left: var(--space-4); bottom: var(--space-3); font-size: var(--fs-meta); color: #fff; background: rgba(17,17,17,.7); padding: 2px 8px; }
+  .facade:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .empty { display: grid; place-content: center; justify-items: center; gap: var(--space-3); background: var(--color-surface); border: 1px dashed var(--color-rule-ui); padding: var(--space-5); text-align: center; }
+  .empty svg { fill: var(--color-rule-ui); width: 56px; height: 56px; }
+  .external { display: grid; place-content: center; background: var(--color-surface); color: var(--color-ink); font-weight: 600; }
+</style>

@@ -1,0 +1,28 @@
+---
+import { site } from '../config/site';
+import RevisitIfLogo from './RevisitIfLogo.astro';
+const nl = site.newsletter;
+const t = nl.tagline ?? 'A decision log for Android engineers';
+const tagline = t.charAt(0).toLowerCase() + t.slice(1);
+---
+
+{nl.active && (
+  <aside class="post-cta" aria-labelledby="post-cta-h">
+    <div>
+      <RevisitIfLogo size="sm" tone="light" animate={false} />
+      <h2 id="post-cta-h">One real engineering decision a month, by email.</h2>
+      <p>{nl.name}, {tagline}. No news, no link roundups.</p>
+    </div>
+    <a class="go" href={nl.subscribeUrl} target="_blank" rel="noopener">Subscribe on Substack<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+  </aside>
+)}
+
+<style>
+  .post-cta { background: var(--color-accent); color: #fff; padding: var(--space-6); display: grid; gap: var(--space-5); align-items: center; }
+  h2 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); max-width: 20ch; }
+  p { margin-top: var(--space-3); color: #E3EEE8; max-width: 46ch; }
+  .go { display: inline-flex; align-items: center; gap: var(--space-3); justify-self: start; background: #fff; color: var(--color-accent); font-weight: 650; padding: .95rem 1.4rem; min-height: 48px; text-decoration: none; border: 2px solid #fff; }
+  .go:hover { background: transparent; color: #fff; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 900px) { .post-cta { grid-template-columns: 1fr auto; padding: var(--space-7); column-gap: var(--space-7); } }
+</style>

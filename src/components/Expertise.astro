@@ -1,0 +1,31 @@
+---
+import { site } from '../config/site';
+---
+
+<section class="wrap sec-wrap" aria-labelledby="expertise-h">
+  <div class="grid sec">
+    <div class="sec-head">
+      <span class="label">Expertise</span>
+      <h2 id="expertise-h">What I work on</h2>
+    </div>
+    <dl class="sec-body areas">
+      {site.expertise.map((a) => (
+        <div class="area">
+          <dt>{a.title}</dt>
+          <dd>{a.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .areas { display: grid; }
+  .area { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: var(--rule); }
+  .area:first-child { border-top: 0; padding-top: 0; }
+  dt { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+  dd { color: var(--color-ink-2); max-width: var(--measure-text); }
+  @media (min-width: 768px) {
+    .area { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: var(--col-gap); align-items: baseline; }
+  }
+</style>

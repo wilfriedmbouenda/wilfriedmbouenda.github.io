@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import PostCover from './PostCover.astro';
+import { site } from '../config/site';
+import { formatDate, readingTime, type Post } from '../lib/posts';
+import { url } from '../lib/url';
+
+interface Props { post: Post; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const d = post.data;
+const href = url(`/blog/${post.id}/`);
+---
+
+<article class="tile">
+  <PostCover slug={post.id} cover={d.cover} alt={d.coverAlt ?? ''} ratio="16 / 10" sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw" eager={eager} />
+  <div class="body">
+    <p class="metaline">
+      <span class="chip">{d.category}</span>
+      <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time>
+      {d.draft && <span class="draft">Draft</span>}
+    </p>
+    <h2><a href={href}>{d.title}</a></h2>
+    <p class="desc">{d.description}</p>
+    <p class="meta">{readingTime(post.body)} min read</p>
+  </div>
+  <div class="by">
+    <Image src={site.avatar.image} alt="" width={72} height={72} class="av" />
+    <span>{d.author}</span>
+    <span class="go" aria-hidden="true">→</span>
+  </div>
+</article>
+
+<style>
+  .tile { position: relative; display: grid; grid-template-rows: auto 1fr auto; border: 1px solid var(--color-rule-ui); background: var(--color-bg); transition: border-color var(--dur-1) var(--ease), transform var(--dur-2) var(--ease); }
+  .tile:hover { border-color: var(--color-ink); }
+  .tile:focus-within { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .tile :global(.cover) { border-bottom: 1px solid var(--color-rule-ui); }
+  .body { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5) var(--space-5) var(--space-4); }
+  h2 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+  h2 a { color: var(--color-ink); text-decoration: none; }
+  h2 a:focus-visible { outline: none; }
+  h2 a::after { content: ""; position: absolute; inset: 0; }
+  .tile:hover h2 a { color: var(--color-accent); }
+  .desc { color: var(--color-ink-2); font-size: var(--fs-small); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .metaline { align-items: center; }
+  .draft { color: var(--color-accent); font-weight: 600; }
+  .by { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-rule); font-size: var(--fs-small); font-weight: 500; }
+  .av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--color-surface); }
+  .go { margin-left: auto; font-size: 1.125rem; transition: transform var(--dur-2) var(--ease); }
+  .tile:hover .go { transform: translateX(4px); color: var(--color-accent); }
+</style>

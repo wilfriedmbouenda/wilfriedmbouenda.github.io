@@ -1,0 +1,26 @@
+---
+import { site } from '../config/site';
+import { url } from '../lib/url';
+import SocialLinks from './SocialLinks.astro';
+const pages = site.nav.filter((n) => n.label !== 'Contact');
+---
+
+<footer class="footer" id="contact-footer">
+  <div class="wrap grid">
+    <div class="col">
+      <h2 class="label">Pages</h2>
+      <ul>{pages.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}<li><a href={url('/rss.xml')}>RSS feed</a></li></ul>
+    </div>
+    <div class="col">
+      <h2 class="label">Elsewhere</h2>
+      <SocialLinks variant="inline" stacked />
+    </div>
+    <div class="col">
+      <h2 class="label">Contact</h2>
+      <ul>
+        <li>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="is-placeholder">[email address]</span>}</li>
+      </ul>
+    </div>
+    <p class="small">© {new Date().getFullYear()} {site.name}. Set in Inter Tight, Instrument Sans and JetBrains Mono.</p>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props { roles: CollectionEntry<'experience'>[] }
+const { roles } = Astro.props;
+const dates = (d: CollectionEntry<'experience'>['data']) =>
+  `${d.start ?? '[Start]'} – ${d.current ? 'Present' : (d.end ?? '[End]')}`;
+---
+
+<section class="wrap sec-wrap" aria-labelledby="experience-h">
+  <div class="grid sec">
+    <div class="sec-head">
+      <span class="label">Experience</span>
+      <h2 id="experience-h">Selected roles</h2>
+      <a class="link-arrow more" href={url('/experience/')}>Full experience</a>
+    </div>
+    <ol class="sec-body rows">
+      {roles.map((r) => (
+        <li class:list={['row', { 'is-placeholder': r.data.placeholder }]}>
+          <span class="dates">{dates(r.data)}</span>
+          <div>
+            <h3>{r.data.role}</h3>
+            <p class="employer">{r.data.employer}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .rows { display: grid; }
+  .row { display: grid; gap: var(--space-1); padding-block: var(--space-5); border-top: var(--rule); }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .dates { font-size: var(--fs-meta); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+  .employer { font-weight: 600; color: var(--color-ink-2); }
+  .is-placeholder h3, .is-placeholder .employer { color: var(--color-muted); }
+  @media (min-width: 768px) {
+    .row { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--col-gap); }
+  }
+</style>

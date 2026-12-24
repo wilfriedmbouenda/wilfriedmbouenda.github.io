@@ -1,0 +1,35 @@
+---
+// Specialties block. Put this file in src/components/.
+const items = [
+  ['IoT and home automation', 'Smart-home and security devices over Zigbee, Z-Wave, IR and Wi-Fi, at ALYT.'],
+  ['Bluetooth Low Energy', 'Connecting apps to real hardware at ALYT, TIM and BRP.'],
+  ['Cars', 'An Android HMI prototype and a maps app at Italdesign, and Android Auto at Coyote.'],
+  ['Android TV', 'An Android TV app built from scratch at TIM, then Android TV apps at Bouygues Telecom.'],
+  ['UI testing', 'Espresso suites at Bouygues Telecom and screenshot tests at Coyote.'],
+  ['Cross-platform', 'Kotlin Multiplatform in production at BRP, and Flutter in freelance work.'],
+  ['Firebase', 'Firebase in production at BRP.'],
+  ['Build and release pipelines', 'Microsoft Azure DevOps pipelines at BRP.'],
+];
+---
+
+<section class="wrap specialties" aria-labelledby="spec-h">
+  <span class="label">Specialties</span>
+  <h2 id="spec-h">What 15 years across industries left me with</h2>
+  <p class="intro">Beyond Android itself, these are the areas I have shipped in and would pick up again tomorrow.</p>
+  <dl class="spec-list">
+    {items.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</section>
+
+<style>
+  .specialties { margin-top: var(--space-section); display: grid; gap: var(--space-3); }
+  h2 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h2); letter-spacing: -.03em; line-height: 1.1; max-width: 24ch; }
+  .intro { color: var(--color-ink-2); max-width: 56ch; }
+  .spec-list { border-top: var(--rule-strong); margin-top: var(--space-4); display: grid; }
+  .spec-list > div { display: grid; align-content: start; gap: var(--space-1); padding-block: var(--space-4); border-bottom: var(--rule); }
+  dt { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; }
+  dd { margin: 0; color: var(--color-ink-2); max-width: 60ch; }
+  @media (min-width: 900px) {
+    .spec-list { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); }
+  }
+</style>

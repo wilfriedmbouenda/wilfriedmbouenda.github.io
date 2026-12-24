@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SubscribeButton from '../components/SubscribeButton.astro';
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+
+type Entry = Awaited<ReturnType<typeof getCollection<'experience'>>>[number];
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+
+// Group by industry, keeping the order in which each industry first appears.
+const groups: { name: string; items: { e: Entry; Content: any }[] }[] = [];
+for (const e of entries) {
+  const name = e.data.industry ?? 'Other';
+  const { Content } = await render(e);
+  let g = groups.find((x) => x.name === name);
+  if (!g) groups.push((g = { name, items: [] }));
+  g.items.push({ e, Content });
+}
+const ph = (t?: string) => !!t && t.startsWith('[');
+const dates = (d: Entry['data']) => `${d.start ?? '[Start]'} – ${d.current ? 'Present' : (d.end ?? '[End]')}`;
+const industries = groups.map((g) => g.name);
+const resume = site.resumeUrl ? url(site.resumeUrl) : undefined;
+---
+
+<BaseLayout title="Experience · Wilfried Mbouenda" description="Operating experience across automotive, telecom, IoT and powersports: 15 years of building Android apps.">
+  <PageHeader label="Experience" title="15 years of building Android apps" lede="Short biography and operating experience." />
+
+  <section class="wrap top" aria-label="At a glance">
+    <p class="creds">Senior Android Engineer. Feature Lead. Kotlin, Jetpack Compose and Kotlin Multiplatform. Speaker and mentor.</p>
+    <dl class="glance">
+      <div><dt>Experience</dt><dd>15 years of Android</dd></div>
+      <div><dt>Industries</dt><dd>{industries.join(', ')}</dd></div>
+      <div><dt>Focus</dt><dd>Architecture, Compose, KMP</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="op-h">
+    <h2 id="op-h" class="sec-title">Operating experience</h2>
+    <p class="intro">From smart-home devices and set-top boxes to in-car interfaces and a powersports app, I have spent 15 years building Android apps. The thread through every role is the same question: how to structure an app so a team can keep changing it.</p>
+
+    {groups.map((g) => (
+      <div class="group">
+        <h3 class="industry">{g.name}</h3>
+        <ol class="roles">
+          {g.items.map(({ e, Content }) => (
+            <li class="role">
+              <div class="when">
+                <p class="dates" class:list={{ 'is-placeholder': ph(e.data.start) }}>{dates(e.data)}</p>
+                {e.data.logo && <Image src={e.data.logo} alt="" width={240} class="logo" />}
+              </div>
+              <div class="main">
+                <h4>{e.data.employer}</h4>
+                <p class="roletitle" class:list={{ 'is-placeholder': ph(e.data.role) }}>{e.data.role}</p>
+                <div class="role-summary" class:list={{ 'is-placeholder': e.data.placeholder }}><Content /></div>
+                {e.data.technologies.length > 0 && <div class="chips">{e.data.technologies.map((t) => <span class="chip">{t}</span>)}</div>}
+                {e.data.lesson && <p class="lesson"><b>What it taught me.</b> {e.data.lesson}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap beyond-sec" aria-labelledby="beyond-h">
+    <h2 id="beyond-h" class="sec-title">Beyond the day job</h2>
+    <div class="beyond">
+      {site.community.map((c) => (
+        <div><span class="meta">{c.role}</span><strong>{c.name}</strong>{c.detail && <span class="detail">{c.detail}</span>}</div>
+      ))}
+      <div><span class="meta">Speaker</span><strong>Conference talks</strong><a class="link-arrow" href={url('/speaking/')}>See talks</a></div>
+      <div><span class="meta">Writer</span><strong>Android deep dives</strong><a class="link-arrow" href={url('/blog/')}>Read articles</a></div>
+    </div>
+  </section>
+
+  <section class="wrap close" aria-label="Resume and contact">
+    <div class="close-box">
+      <div>
+        <h2>{resume ? 'Short biography and resume' : 'Work together'}</h2>
+        <p>{resume ? 'The same story in one page you can download.' : 'Questions, invitations or ideas are welcome.'}</p>
+      </div>
+      <div class="actions">
+        {resume && <a class="btn btn-primary" href={resume} download>Download resume<span aria-hidden="true">→</span></a>}
+        <a class="btn btn-secondary" href={url('/contact/')}>Get in touch</a>
+        <SubscribeButton label="Subscribe to Revisit If" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .top { display: grid; gap: var(--space-6); margin-bottom: var(--space-8); }
+  .creds { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; max-width: 30ch; }
+  .glance { display: grid; border-top: var(--rule-strong); }
+  .glance > div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-ink); }
+  dt { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); padding-top: .25em; }
+  dd { margin: 0; }
+  @media (min-width: 1100px) {
+    .top { grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); align-items: end; }
+    .creds { grid-column: 1 / 8; }
+    .glance { grid-column: 8 / 13; }
+  }
+  .sec-title { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); border-top: var(--rule-strong); padding-top: var(--space-5); }
+  .intro { max-width: var(--measure-text); margin-top: var(--space-4); font-size: var(--fs-lead); line-height: 1.3; }
+  .group { margin-top: var(--space-7); }
+  .industry { font-size: var(--fs-meta); font-weight: 600; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-accent); padding-bottom: var(--space-3); }
+  .roles { border-top: 1px solid var(--color-ink); }
+  .role { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: var(--rule); }
+  .logo { display: block; width: 96px; max-height: 48px; object-fit: contain; object-position: left center; filter: grayscale(1); opacity: .8; margin-top: var(--space-3); }
+  .dates { font-size: var(--fs-meta); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  h4 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+  .roletitle { font-weight: 600; color: var(--color-ink-2); margin-top: 2px; }
+  .role-summary { margin-top: var(--space-3); max-width: var(--measure-text); }
+  .main .chips { margin-top: var(--space-4); }
+  .lesson { margin-top: var(--space-4); max-width: var(--measure-text); }
+  @media (min-width: 768px) { .role { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--col-gap); } }
+  .beyond-sec { margin-top: var(--space-section); }
+  .beyond { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+  .beyond > div { display: grid; gap: 2px; align-content: start; padding-top: var(--space-3); border-top: 1px solid var(--color-ink); }
+  .beyond strong { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -.01em; }
+  .detail { color: var(--color-muted); font-size: var(--fs-small); }
+  .beyond .link-arrow { margin-top: var(--space-1); width: fit-content; }
+  @media (min-width: 640px) { .beyond { grid-template-columns: repeat(2, 1fr); column-gap: var(--col-gap); } }
+  @media (min-width: 1000px) { .beyond { grid-template-columns: repeat(4, 1fr); } }
+  .close { margin-top: var(--space-section); margin-bottom: var(--space-section); }
+  .close-box { background: var(--color-surface); padding: var(--space-6); display: grid; gap: var(--space-5); align-items: center; }
+  .close-box h2 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); }
+  .close-box p { margin-top: var(--space-2); color: var(--color-ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media (min-width: 900px) { .close-box { grid-template-columns: 1fr auto; padding: var(--space-7); column-gap: var(--space-7); } }
+</style>

@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+import SocialLinks from './SocialLinks.astro';
+const [role, ...rest] = site.facts;
+---
+
+<section class="hero wrap" id="top">
+  <div class="grid hero-grid">
+    <h1 class="hero-name">{site.name}</h1>
+    <p class="hero-statement">{site.statement}</p>
+    <p class="hero-facts"><b>{role}</b>{rest.map((f, i) => <Fragment>{f}{i < rest.length - 1 && <br />}</Fragment>)}</p>
+    <figure class="hero-portrait">
+      <Image
+        src={site.portrait.image}
+        alt={site.portrait.alt}
+        width={800}
+        height={800}
+        sizes="(min-width: 1100px) 480px, (min-width: 768px) 340px, 380px"
+        widths={[380, 480, 760]}
+        loading="eager"
+        fetchpriority="high"
+        style={`object-position:${site.portrait.position}`}
+      />
+    </figure>
+    <div class="hero-social">
+      {site.newsletter.active && (
+        <a class="btn btn-primary" href={site.newsletter.subscribeUrl} rel="noopener" target="_blank">Subscribe to Revisit If<span aria-hidden="true">→</span><span class="visually-hidden"> (opens Substack in a new tab)</span></a>
+      )}
+      <SocialLinks variant="hero" />
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogList from '../../../components/BlogList.astro';
+import { getPosts, getCategories, slugify } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  const categories = getCategories(all);
+  return categories.map((c) => ({
+    params: { topic: c.slug },
+    props: { name: c.name, categories, posts: all.filter((p) => slugify(p.data.category) === c.slug), total: all.length },
+  }));
+}
+const { name, categories, posts, total } = Astro.props;
+---
+
+<BaseLayout title={`${name} · Writing · Wilfried Mbouenda`} description={`Articles about ${name} on Android and Kotlin.`}>
+  <BlogList posts={posts} categories={categories} activeTopic={Astro.params.topic} total={posts.length} heading={name} />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+const items = site.publishedIn;
+---
+
+{items.length > 0 && (
+  <div class="wrap">
+  <div class="pub">
+    <p class="label">Also published on</p>
+    <ul>
+      {items.map((p) => (
+        <li>
+          <a href={p.url} rel="noopener" target="_blank" aria-label={`${p.name} (opens in a new tab)`}>
+            {p.logo ? <Image src={p.logo} alt={p.name} height={40} class="logo" /> : <span class="name">{p.name}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  </div>
+)}
+
+<style>
+  .pub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); padding-block: var(--space-4); border-block: var(--rule); margin-bottom: var(--space-6); }
+  .label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7); list-style: none; margin: 0; padding: 0; }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--color-ink); opacity: .78; }
+  a:hover, a:focus-visible { opacity: 1; }
+  .logo { display: block; height: 40px; width: auto; }
+  .name { font-family: var(--font-display); font-weight: 650; font-size: 1.35rem; letter-spacing: -.02em; }
+</style>

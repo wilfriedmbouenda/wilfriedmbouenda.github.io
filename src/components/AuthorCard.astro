@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props { variant?: 'mini' | 'full' }
+const { variant = 'full' } = Astro.props;
+const a = site.author;
+---
+
+{variant === 'mini' ? (
+  <a class="mini" href={url('/about/')} aria-label={`About ${a.name}`}>
+    <Image src={site.avatar.image} alt="" width={96} height={96} class="av" />
+    <span><b>{a.name}</b><small>{a.role}</small></span>
+  </a>
+) : (
+  <aside class="card" aria-label="About the author">
+    <Image src={site.avatar.image} alt={site.avatar.alt} width={160} height={160} class="av big" />
+    <div class="txt">
+      <p class="label">Written by</p>
+      <p class="name">{a.name}</p>
+      <p class="role">{a.role}</p>
+      <p class="bio">{a.bio}</p>
+      <div class="row">
+        <a class="link-arrow" href={url('/about/')}>More about me</a>
+        <SocialLinks variant="icon" />
+      </div>
+    </div>
+  </aside>
+)}
+
+<style>
+  .mini { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-ink); text-decoration: none; }
+  .mini span { display: grid; line-height: 1.25; }
+  .mini b { font-weight: 600; }
+  .mini small { color: var(--color-muted); font-size: var(--fs-meta); }
+  .av { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--color-surface); flex: none; }
+  .av.big { width: 72px; height: 72px; }
+  .card { display: grid; gap: var(--space-4); border: 1px solid var(--color-ink); padding: var(--space-5); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 560px) { .card { grid-template-columns: auto 1fr; } }
+  .txt { display: grid; gap: var(--space-1); min-width: 0; }
+  .name { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: 1.1; }
+  .role { color: var(--color-muted); font-size: var(--fs-small); }
+  .bio { margin-top: var(--space-2); color: var(--color-ink-2); max-width: 52ch; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+</style>
